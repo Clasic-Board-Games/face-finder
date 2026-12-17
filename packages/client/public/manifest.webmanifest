@@ -1,0 +1,19 @@
+{
+  "name": "Face Finder",
+  "short_name": "Face Finder",
+  "description": "A two-player guessing game: ask yes-or-no questions, flip faces down and find the other player's secret face.",
+  "start_url": "./#lobby",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e1033",
+  "theme_color": "#1e1033",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "./"
+}
