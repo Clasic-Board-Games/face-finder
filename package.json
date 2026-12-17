@@ -1,0 +1,25 @@
+{
+  "name": "face-finder",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Face Finder: an online shed-your-hand card game for family play, with ranked ladders, house rules and four bot levels",
+  "workspaces": [
+    "packages/rules",
+    "packages/server",
+    "packages/launcher-mock",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build -w @facefinder/rules && npm run build -w @facefinder/server && npm run build -w @facefinder/launcher-mock && npm run build -w @facefinder/client",
+    "test": "npm test -w @facefinder/rules && npm test -w @facefinder/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run build -w @facefinder/rules && concurrently -n launcher,server,client -c blue,green,magenta \"npm run dev -w @facefinder/launcher-mock\" \"npm run dev -w @facefinder/server\" \"npm run dev -w @facefinder/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

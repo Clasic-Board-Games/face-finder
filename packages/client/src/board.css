@@ -1,0 +1,42 @@
+:root { --accent: #7c3aed; --gold: #fbbf24; --night: #1e1033; --hero2: #4c1d95; --felt1: #3b2367; --felt2: #160b28; --panel2: #221338; --line2: #3f2a66; --soft: #d6c8f0; }
+.ffd { display: flex; gap: 14px; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.ffd.stack { flex-direction: column; }
+.ffd .faces { display: grid; grid-template-columns: repeat(var(--cols), var(--tile)); gap: 8px; padding: 12px; border-radius: 18px; background: linear-gradient(160deg, #f6c445, #e59a1d); box-shadow: 0 10px 0 #b8730f, 0 20px 40px rgba(0, 0, 0, .5); }
+.tile { position: relative; width: var(--tile); height: calc(var(--tile) * 1.2); padding: 0; border: 0; min-height: 0; background: none; perspective: 500px; cursor: pointer; }
+.tile .flipper { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3, .7, .3, 1); transform-origin: 50% 100%; }
+.tile.down .flipper { transform: rotateX(-78deg); }
+.tile .front, .tile .back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; }
+.tile .front { background: #fff; padding: 4px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 3px 0 #d9d2c3; }
+.tile .front svg { width: 100%; aspect-ratio: 1; border-radius: 7px; }
+.tile .front b { font: 600 calc(var(--tile) * .14 + 4px)/1.2 var(--disp); color: #1e1033; margin-top: 1px; white-space: nowrap; }
+.tile .back { background: repeating-linear-gradient(45deg, #7c3aed 0 8px, #6d28d9 8px 16px); transform: rotateX(180deg); }
+.tile.down .front { filter: brightness(.6); }
+.tile.pick:hover .front, .tile.pick:focus-visible .front { outline: 4px solid var(--gold); }
+.tile.pick .front { animation: fdPulse 1.4s ease-in-out infinite; }
+@keyframes fdPulse { 50% { box-shadow: 0 3px 0 #d9d2c3, 0 0 0 3px rgba(251, 191, 36, .8); } }
+.tile.found .front { outline: 4px solid #22c55e; }
+.ffd .panel { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; color: var(--cream); }
+.ffd.stack .panel { width: min(640px, 100%); flex-direction: row; flex-wrap: wrap; }
+.secret { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, .3); border: 1px dashed var(--line2); }
+.secret svg { width: 110px; height: 110px; border-radius: 10px; }
+.ffd.stack .secret svg { width: 70px; height: 70px; }
+.secret b { font: 600 18px var(--disp); }
+.secret .lbl { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--soft); }
+.ask { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, .3); flex: 1; min-width: 240px; }
+.ask .qg { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ask .qg span { width: 100%; font-size: 10px; font-weight: 800; letter-spacing: .1em; color: var(--soft); }
+.ask .q { min-height: 0; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px; background: #fff; color: #1e1033; }
+.ask .q:hover:not(:disabled) { background: var(--gold); }
+.ans { padding: 12px; border-radius: 14px; text-align: center; display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 200px; }
+.ans.yes { background: #166534; } .ans.no { background: #9f1239; }
+.ans b { font: 700 40px/1 var(--disp); }
+.ans small, .ans p { color: rgba(255, 255, 255, .85); margin: 0; }
+.wait { padding: 12px; border-radius: 14px; background: rgba(0, 0, 0, .3); display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
+.wait small { color: var(--soft); }
+.hist { list-style: none; margin: 0; padding: 8px 10px; border-radius: 12px; background: rgba(0, 0, 0, .2); font-size: 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 180px; }
+.hist .who { color: var(--soft); }
+.hist .y { color: #4ade80; } .hist .n { color: #fb7185; }
+#pop .reveal { display: flex; gap: 12px; justify-content: center; }
+#pop .reveal div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+#pop .reveal svg { width: 110px; height: 110px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .tile .flipper { transition: none; } .tile.pick .front { animation: none; } }
